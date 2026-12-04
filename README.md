@@ -128,7 +128,7 @@ Tests cover deterministic game outcomes, invalid moves, registration, password h
 - Use migrations for schema changes; the application no longer creates tables during module import.
 - Use a production WSGI server and review rate limiting, account recovery, and operational monitoring before deployment.
 - The built-in Flask development server is for local development only.
-- The repository currently has previously tracked runtime artefacts (including local database files, virtual-environment files, and bytecode). Ignore rules do not untrack existing files. Review the database contents and repository history, remove runtime artefacts from tracking, and rotate any credentials if they were ever committed before presenting the repository publicly.
+- Runtime artefacts (local database state, virtual environments, and bytecode caches) have been removed from the current branch and are covered by `.gitignore`. Earlier commits may still contain historical copies. Review the full Git history before public release, and rotate any credentials if they were ever committed.
 
 ## Separate command-line exercise
 
