@@ -26,6 +26,11 @@ jobs:
           pip install -r requirements.txt
       - name: Compile application
         run: python -m compileall -q app.py tests
+      - name: Verify database migrations on a clean SQLite database
+        env:
+          SECRET_KEY: ci-migration-test-secret
+          DATABASE_URL: sqlite:////tmp/trivia_migrations.db
+        run: flask --app app db upgrade
       - name: Run tests
         env:
           SECRET_KEY: ci-only-test-secret
