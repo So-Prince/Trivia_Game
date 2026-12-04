@@ -132,4 +132,4 @@ def test_reset_clears_current_players_games_and_stats(client, monkeypatch):
 
 def test_reset_requires_login(client):
     response = client.post("/reset")
-    assert response.status_code == 401
+    assert response.status_code == 302
