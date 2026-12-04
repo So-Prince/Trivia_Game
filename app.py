@@ -1,6 +1,6 @@
 import os
 import random
-from datetime import datetime
+from datetime import datetime, timezone
 from functools import wraps
 
 from flask import Flask, jsonify, redirect, render_template, request, session, url_for
@@ -61,7 +61,7 @@ class Game(db.Model):
     player_choice = db.Column(db.String(20), nullable=False)
     computer_choice = db.Column(db.String(20), nullable=False)
     outcome = db.Column(db.String(10), nullable=False)
-    played_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
+    played_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc), nullable=False)
 
 
 def login_required(view):
