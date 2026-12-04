@@ -12,7 +12,7 @@ import sqlalchemy as sa
 
 # revision identifiers
 revision = 'a17461cea9b5'
-down_revision = None
+down_revision = 'base_rps_schema'
 branch_labels = None
 depends_on = None
 
