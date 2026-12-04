@@ -6,6 +6,7 @@ from functools import wraps
 from flask import Flask, jsonify, redirect, render_template, request, session, url_for
 from flask_migrate import Migrate
 from flask_sqlalchemy import SQLAlchemy
+from flask_wtf.csrf import CSRFProtect
 from werkzeug.security import check_password_hash, generate_password_hash
 
 app = Flask(__name__)
@@ -31,6 +32,7 @@ os.makedirs(app.instance_path, exist_ok=True)
 
 db = SQLAlchemy(app)
 migrate = Migrate(app, db)
+csrf = CSRFProtect(app)
 
 GAME_OPTIONS = ("rock", "paper", "scissor")
 OUTCOME_LABELS = {
